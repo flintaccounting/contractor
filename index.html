@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contractor.CPA | Accounting for General Contractors</title>
+    <meta name="description" content="CPA services built for general contractors. Job costing, bonding support, WIP reporting, and tax strategies that help you grow.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0f172a;
+            --slate: #1e293b;
+            --blue: #3b82f6;
+            --sky: #0ea5e9;
+            --white: #ffffff;
+            --gray-100: #f1f5f9;
+            --gray-200: #e2e8f0;
+            --gray-400: #94a3b8;
+            --gray-600: #475569;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'DM Sans', -apple-system, sans-serif;
+            background: var(--white);
+            color: var(--navy);
+            line-height: 1.6;
+        }
+
+        .serif {
+            font-family: 'DM Serif Display', Georgia, serif;
+        }
+
+        /* Nav */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 1rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .logo {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.6rem;
+            color: var(--navy);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--blue);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--gray-600);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--blue);
+        }
+
+        .nav-cta {
+            background: var(--blue);
+            color: var(--white) !important;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 600 !important;
+            transition: all 0.3s !important;
+        }
+
+        .nav-cta:hover {
+            background: var(--navy) !important;
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            padding: 8rem 4rem 4rem;
+            gap: 4rem;
+            background: linear-gradient(135deg, var(--gray-100) 0%, var(--white) 50%, var(--gray-100) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Subtle geometric pattern */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 60%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 30% 30%, rgba(59, 130, 246, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 70% 70%, rgba(14, 165, 233, 0.05) 0%, transparent 50%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--navy);
+            color: var(--white);
+            padding: 0.5rem 1rem;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'DM Serif Display', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            color: var(--navy);
+            animation: slideUp 0.6s ease-out 0.1s both;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 .gradient {
+            background: linear-gradient(135deg, var(--blue), var(--sky));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--gray-600);
+            margin-bottom: 2rem;
+            max-width: 500px;
+            animation: slideUp 0.6s ease-out 0.2s both;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            animation: slideUp 0.6s ease-out 0.3s both;
+        }
+
+        .btn-primary {
+            background: var(--blue);
+            color: var(--white);
+            padding: 1rem 2rem;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 8px;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary:hover {
+            background: var(--navy);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--white);
+            color: var(--navy);
+            padding: 1rem 2rem;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 8px;
+            border: 2px solid var(--gray-200);
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--blue);
+            color: var(--blue);
+        }
+
+        /* Hero visual */
+        .hero-visual {
+            position: relative;
+            z-index: 2;
+            animation: fadeIn 0.8s ease-out 0.4s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .stats-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 60px rgba(15, 23, 42, 0.1);
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .stat-value {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2.5rem;
+            color: var(--blue);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--gray-600);
+            font-weight: 500;
+        }
+
+        /* Trusted by */
+        .trusted {
+            padding: 3rem 4rem;
+            background: var(--white);
+            border-top: 1px solid var(--gray-200);
+            border-bottom: 1px solid var(--gray-200);
+        }
+
+        .trusted p {
+            text-align: center;
+            color: var(--gray-400);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        /* Section */
+        section {
+            padding: 6rem 4rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--navy);
+        }
+
+        .section-header p {
+            color: var(--gray-600);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Problems */
+        .problems {
+            background: var(--gray-100);
+        }
+
+        .problems-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .problem-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            border: 1px solid var(--gray-200);
+            transition: all 0.3s;
+        }
+
+        .problem-card:hover {
+            border-color: var(--blue);
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(15, 23, 42, 0.08);
+        }
+
+        .problem-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--blue), var(--sky));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .problem-card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--navy);
+        }
+
+        .problem-card p {
+            color: var(--gray-600);
+            font-size: 0.9rem;
+        }
+
+        /* Services */
+        .services {
+            background: var(--white);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: var(--gray-100);
+            padding: 2rem;
+            border-radius: 12px;
+            display: flex;
+            gap: 1.5rem;
+            transition: all 0.3s;
+        }
+
+        .service-card:hover {
+            background: var(--navy);
+        }
+
+        .service-card:hover h3,
+        .service-card:hover p {
+            color: var(--white);
+        }
+
+        .service-card:hover .service-num {
+            color: var(--sky);
+        }
+
+        .service-num {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2rem;
+            color: var(--blue);
+            line-height: 1;
+        }
+
+        .service-card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--navy);
+            transition: color 0.3s;
+        }
+
+        .service-card p {
+            color: var(--gray-600);
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        /* Bonding section */
+        .bonding {
+            background: var(--navy);
+            color: var(--white);
+        }
+
+        .bonding .section-header h2 {
+            color: var(--white);
+        }
+
+        .bonding .section-header p {
+            color: var(--gray-400);
+        }
+
+        .bonding-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            max-width: 1100px;
+            margin: 0 auto;
+            align-items: center;
+        }
+
+        .bonding-list {
+            list-style: none;
+        }
+
+        .bonding-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .check-icon {
+            width: 24px;
+            height: 24px;
+            background: var(--blue);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .bonding-list h4 {
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        .bonding-list p {
+            color: var(--gray-400);
+            font-size: 0.9rem;
+        }
+
+        .bonding-cta {
+            background: var(--slate);
+            padding: 2.5rem;
+            border-radius: 16px;
+            text-align: center;
+        }
+
+        .bonding-cta h3 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .bonding-cta p {
+            color: var(--gray-400);
+            margin-bottom: 1.5rem;
+        }
+
+        .bonding-cta .btn-primary {
+            background: var(--sky);
+        }
+
+        .bonding-cta .btn-primary:hover {
+            background: var(--blue);
+        }
+
+        /* CTA */
+        .cta-section {
+            background: linear-gradient(135deg, var(--blue), var(--sky));
+            color: var(--white);
+            text-align: center;
+            padding: 6rem 4rem;
+        }
+
+        .cta-section h2 {
+            font-family: 'DM Serif Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            font-size: 1.1rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-section .btn-primary {
+            background: var(--white);
+            color: var(--navy);
+        }
+
+        .cta-section .btn-primary:hover {
+            background: var(--navy);
+            color: var(--white);
+        }
+
+        /* Footer */
+        footer {
+            background: var(--navy);
+            color: var(--white);
+            padding: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .footer-brand {
+            font-family: 'DM Serif Display', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-brand span {
+            color: var(--sky);
+        }
+
+        footer p {
+            color: var(--gray-400);
+            font-size: 0.9rem;
+        }
+
+        .footer-column h4 {
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem;
+            color: var(--gray-400);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 0.75rem;
+        }
+
+        .footer-column a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.9rem;
+            opacity: 0.8;
+            transition: opacity 0.3s;
+        }
+
+        .footer-column a:hover {
+            opacity: 1;
+        }
+
+        .footer-bottom {
+            max-width: 1100px;
+            margin: 3rem auto 0;
+            padding-top: 2rem;
+            border-top: 1px solid var(--slate);
+            text-align: center;
+            color: var(--gray-400);
+            font-size: 0.85rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .hero {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero p {
+                margin: 0 auto 2rem;
+            }
+
+            .hero-cta {
+                justify-content: center;
+            }
+
+            .hero-visual {
+                max-width: 500px;
+                margin: 0 auto;
+            }
+
+            .problems-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .bonding-content {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem 2rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 8rem 2rem 4rem;
+            }
+
+            section {
+                padding: 4rem 2rem;
+            }
+
+            .problems-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-card {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="#" class="logo">Contractor<span>.cpa</span></a>
+        <ul class="nav-links">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#bonding">Bonding</a></li>
+            <li><a href="#contact">Contact</a></li>
+            <li><a href="#contact" class="nav-cta">Free Consultation</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-badge">✓ Construction Accounting Specialists</div>
+            <h1>Financial clarity for contractors who are <span class="gradient">ready to grow</span></h1>
+            <p>Job costing, WIP reporting, bonding support, and tax strategies designed specifically for general contractors and construction companies.</p>
+            <div class="hero-cta">
+                <a href="#contact" class="btn-primary">Get Your Free Assessment →</a>
+                <a href="#services" class="btn-secondary">Learn More</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="stats-card">
+                <div class="stat-item">
+                    <div class="stat-value">$50M+</div>
+                    <div class="stat-label">Bonding Increased</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">200+</div>
+                    <div class="stat-label">Contractor Clients</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">15%</div>
+                    <div class="stat-label">Avg Profit Lift</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-value">100%</div>
+                    <div class="stat-label">Construction Focus</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="trusted">
+        <p>Trusted by general contractors, home builders, and specialty trades across the country</p>
+    </div>
+
+    <section class="problems">
+        <div class="section-header">
+            <h2>Built for your challenges</h2>
+            <p>Construction accounting is different. We understand the unique financial complexities you face every day.</p>
+        </div>
+        <div class="problems-grid">
+            <div class="problem-card">
+                <div class="problem-icon">📊</div>
+                <h3>Job Costing Blind Spots</h3>
+                <p>You think you're profitable, but can't pinpoint which jobs are making or losing money.</p>
+            </div>
+            <div class="problem-card">
+                <div class="problem-icon">🏦</div>
+                <h3>Bonding Limits</h3>
+                <p>Can't bid on bigger projects because your bonding capacity is maxed out.</p>
+            </div>
+            <div class="problem-card">
+                <div class="problem-icon">💰</div>
+                <h3>Cash Flow Gaps</h3>
+                <p>Retainage, material fronting, and payroll create constant cash crunches.</p>
+            </div>
+            <div class="problem-card">
+                <div class="problem-icon">📑</div>
+                <h3>WIP Confusion</h3>
+                <p>Your work-in-progress reporting doesn't reflect reality—and banks notice.</p>
+            </div>
+            <div class="problem-card">
+                <div class="problem-icon">👷</div>
+                <h3>1099 Compliance Risk</h3>
+                <p>Subcontractor documentation is a mess. One audit could be catastrophic.</p>
+            </div>
+            <div class="problem-card">
+                <div class="problem-icon">🗺️</div>
+                <h3>Multi-State Complexity</h3>
+                <p>Working across state lines creates tax, licensing, and nexus headaches.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="services" id="services">
+        <div class="section-header">
+            <h2>Services built for contractors</h2>
+            <p>Every service designed specifically for the construction industry.</p>
+        </div>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-num">01</div>
+                <div>
+                    <h3>Job Cost Accounting</h3>
+                    <p>Track every dollar by job, phase, and cost code. Know exactly where you're making—and losing—money.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-num">02</div>
+                <div>
+                    <h3>WIP Reporting</h3>
+                    <p>Accurate work-in-progress schedules that sureties and lenders actually trust.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-num">03</div>
+                <div>
+                    <h3>Bonding Support</h3>
+                    <p>We prepare financials your surety needs to see—and increase your bonding capacity.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-num">04</div>
+                <div>
+                    <h3>Tax Planning</h3>
+                    <p>Construction-specific strategies: completed contract, percentage of completion, equipment depreciation.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-num">05</div>
+                <div>
+                    <h3>Payroll & Compliance</h3>
+                    <p>Certified payroll, prevailing wage, multi-state withholding—handled correctly.</p>
+                </div>
+            </div>
+            <div class="service-card">
+                <div class="service-num">06</div>
+                <div>
+                    <h3>CFO Advisory</h3>
+                    <p>Strategic guidance on growth, equipment decisions, and scaling your operation profitably.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bonding" id="bonding">
+        <div class="section-header">
+            <h2>Increase your bonding capacity</h2>
+            <p>We've helped contractors add millions to their bonding limits. Here's how.</p>
+        </div>
+        <div class="bonding-content">
+            <ul class="bonding-list">
+                <li>
+                    <div class="check-icon">✓</div>
+                    <div>
+                        <h4>Clean, Accurate Financials</h4>
+                        <p>Sureties need to see organized books. We deliver statements they can trust.</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="check-icon">✓</div>
+                    <div>
+                        <h4>Proper WIP Presentation</h4>
+                        <p>Work-in-progress schedules that accurately reflect your project performance.</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="check-icon">✓</div>
+                    <div>
+                        <h4>Strong Balance Sheet</h4>
+                        <p>Strategic planning to improve working capital and equity ratios.</p>
+                    </div>
+                </li>
+                <li>
+                    <div class="check-icon">✓</div>
+                    <div>
+                        <h4>Surety Relationships</h4>
+                        <p>We know what sureties look for and how to present your story.</p>
+                    </div>
+                </li>
+            </ul>
+            <div class="bonding-cta">
+                <h3>Ready to bid bigger?</h3>
+                <p>Let's review your financials and show you what's possible.</p>
+                <a href="#contact" class="btn-primary">Get Your Free Assessment</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section" id="contact">
+        <h2>Let's grow your business together</h2>
+        <p>Book a free 30-minute call. We'll review your situation and show you what's possible.</p>
+        <a href="mailto:hello@contractor.cpa" class="btn-primary">Schedule Your Call →</a>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div>
+                <div class="footer-brand">Contractor<span>.cpa</span></div>
+                <p>Specialized accounting for general contractors and construction companies ready to grow.</p>
+            </div>
+            <div class="footer-column">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="#">Job Costing</a></li>
+                    <li><a href="#">WIP Reporting</a></li>
+                    <li><a href="#">Bonding Support</a></li>
+                    <li><a href="#">Tax Planning</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="#">Blog</a></li>
+                    <li><a href="#">Calculators</a></li>
+                    <li><a href="#">Guides</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h4>Contact</h4>
+                <ul>
+                    <li><a href="mailto:hello@contractor.cpa">hello@contractor.cpa</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Contractor.CPA. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
